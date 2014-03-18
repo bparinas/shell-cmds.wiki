@@ -1,0 +1,22 @@
+This one-liner command is very useful in extracting LUNs. Tested in HPUX 11.23
+
+**Usage:** @diff file1 file2 | awk '/^</ {sub(/< /, "", ); print}' | cut -d' ' -f1@
+
+**file1 contents:**
+@/dev/rdsk/c74t0d0            cd  00  00  CL2A  09:85  OPEN-E           00063074@
+@/dev/rdsk/c86t0d0            ef  00  00  CL1A  09:85  OPEN-E           00063074@
+@/dev/rdsk/c88t0d0            e8  00  00  CL1B  07:1e  OPEN-E           00063074@
+@/dev/rdsk/c75t0d0            cc  00  00  CL2B  07:1e  OPEN-E           00063074@
+@/dev/rdsk/c76t0d0            cb  00  00  CL2C  0a:63  OPEN-E           00063074@
+@/dev/rdsk/c90t0d0            e4  00  00  CL1C  0a:63  OPEN-E           00063074@
+
+**file 2 contents:**
+@/dev/rdsk/c74t0d0            cd  00  00  CL2A  09:85  OPEN-E           00063074@
+@/dev/rdsk/c75t0d0            cc  00  00  CL2B  07:1e  OPEN-E           00063074@
+@/dev/rdsk/c76t0d0            cb  00  00  CL2C  0a:63  OPEN-E           00063074@
+
+
+**Output:** 
+@/dev/rdsk/c86t0d0@
+@/dev/rdsk/c88t0d0@
+@/dev/rdsk/c90t0d0@
