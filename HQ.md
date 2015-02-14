@@ -1,1 +1,0 @@
-My collections of cool one-liner cmds in Unix/Linux. The world is free to use it.
